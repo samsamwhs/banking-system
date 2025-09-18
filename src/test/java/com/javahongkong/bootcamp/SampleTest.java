@@ -3,8 +3,6 @@ package com.javahongkong.bootcamp.exercise;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -89,18 +87,14 @@ public class SampleTest {
 	@Test
 	public void bankCreditTest() {
 		double amount = 23.45;
-		double beforeDeposit1 = bank.getBalance(ameliaPond);
-		double beforeDeposit2 = bank.getBalance(roseTyler);
-		double beforeDeposit3 = bank.getBalance(acmeCorp);
-		double beforeDeposit4 = bank.getBalance(hackerRank);
 		bank.credit(ameliaPond, amount);
 		bank.credit(roseTyler, amount);
 		bank.credit(acmeCorp, amount);
 		bank.credit(hackerRank, amount);
-		assertEquals(beforeDeposit1 + amount, bank.getBalance(ameliaPond), 0);
-		assertEquals(beforeDeposit2 + amount, bank.getBalance(roseTyler), 0);
-		assertEquals(beforeDeposit3 + amount, bank.getBalance(acmeCorp), 0);
-		assertEquals(beforeDeposit4 + amount, bank.getBalance(hackerRank), 0);
+		assertEquals(23.45, bank.getBalance(ameliaPond), 0); // ! 0.0 + 23.45
+		assertEquals(480.23, bank.getBalance(roseTyler), 0); // ! 456.78 + 23.45
+		assertEquals(23.45, bank.getBalance(acmeCorp), 0); // ! 0.0 + 23.45
+		assertEquals(9876566.66, bank.getBalance(hackerRank), 0); // ! 9876543.21 + 23.45
 	}
 
 	/**
